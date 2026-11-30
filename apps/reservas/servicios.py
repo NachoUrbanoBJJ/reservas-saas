@@ -23,17 +23,22 @@ from domain.reglas import (
 from domain.servicios import ServicioReservas
 
 
+def construir_validador_disponibilidad():
+    """Las mismas reglas que usa la reserva y usa la ficha pública."""
+    return ValidadorDisponibilidad(
+        [
+            ReglaHorarioSemanal(),
+            ReglaExcepciones(),
+            ReglaSinSolape(),
+            ReglaCupoDelPlan(),
+        ]
+    )
+
+
 def construir_servicio_reservas():
     """Ensambla el servicio con sus dependencias, sin globales ocultas."""
     return ServicioReservas(
-        validador=ValidadorDisponibilidad(
-            [
-                ReglaHorarioSemanal(),
-                ReglaExcepciones(),
-                ReglaSinSolape(),
-                ReglaCupoDelPlan(),
-            ]
-        ),
+        validador=construir_validador_disponibilidad(),
         maquina=MaquinaEstadosTurno(),
         notificador=NotificadorDjango(),
         repositorio=RepositorioORM(),

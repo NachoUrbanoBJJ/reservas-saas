@@ -27,6 +27,15 @@ class Plan(models.Model):
 class Tenant(models.Model):
     nombre = models.CharField(max_length=120)
     slug = models.SlugField(max_length=60, unique=True, help_text="Se usa en la URL: /<slug>/")
+    descripcion = models.TextField(
+        blank=True, help_text="Texto que se muestra en la ficha pública del local"
+    )
+    foto = models.ImageField(
+        upload_to="locales/",
+        blank=True,
+        null=True,
+        help_text="Foto principal del local, usada también en el directorio de clientes",
+    )
     plan = models.ForeignKey(Plan, on_delete=models.PROTECT, related_name="locales")
     zona_horaria = models.CharField(max_length=40, default="America/Argentina/Buenos_Aires")
     email_contacto = models.EmailField()

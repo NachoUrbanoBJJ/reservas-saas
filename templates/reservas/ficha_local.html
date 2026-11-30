@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}{{ local.nombre }} | Reservas SaaS{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-foto">
+    {% if local.foto %}
+      <img src="{{ local.foto.url }}" alt="Foto de {{ local.nombre }}">
+    {% else %}
+      <div class="sin-foto" aria-label="Sin foto">{{ local.nombre|first }}</div>
+    {% endif %}
+  </div>
+  <div class="hero-info">
+    <p class="etiqueta">Local activo</p>
+    <h1>{{ local.nombre }}</h1>
+    {% if local.descripcion %}
+      <p class="descripcion">{{ local.descripcion|linebreaksbr }}</p>
+    {% endif %}
+    <p class="contacto">
+      <a href="mailto:{{ local.email_contacto }}">{{ local.email_contacto }}</a>
+    </p>
+  </div>
+</section>
+
+<section class="bloque">
+  <h2>Servicios</h2>
+  <div class="tarjetas">
+    {% for servicio_item in servicios %}
+      <article class="tarjeta{% if servicio == servicio_item %} seleccionada{% endif %}">
+        <h3>{{ servicio_item.nombre }}</h3>
+        <p>{{ servicio_item.descripcion|default:"Sin descripción" }}</p>
+        <p class="meta">{{ servicio_item.duracion_min }} min · ${{ servicio_item.precio }}</p>
+        <a class="link" href="?servicio={{ servicio_item.id }}{% if profesional %}&profesional={{ profesional.id }}{% endif %}">Ver horarios</a>
+      </article>
+    {% empty %}
+      <p class="vacio">Este local todavía no publicó servicios.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bloque">
+  <h2>Profesionales</h2>
+  <div class="chips">
+    {% for profesional_item in profesionales %}
+      <a class="chip{% if profesional == profesional_item %} activo{% endif %}"
+         href="?profesional={{ profesional_item.id }}{% if servicio %}&servicio={{ servicio.id }}{% endif %}">
+        {{ profesional_item.nombre }}
+      </a>
+    {% empty %}
+      <p class="vacio">Este local todavía no publicó profesionales.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bloque">
+  <h2>Turnos disponibles</h2>
+  {% if servicio and profesional %}
+    <p class="ayuda">
+      Próximos 14 días con {{ profesional.nombre }} · {{ servicio.nombre }}.
+      Los horarios se calculan con las mismas reglas que usa el sistema para reservar.
+    </p>
+    <div class="calendario">
+      {% for dia in agenda %}
+        <article class="dia">
+          <h3>{{ dia.fecha|date:"D d M" }}</h3>
+          {% if dia.horas %}
+            <div class="horas">
+              {% for hora in dia.horas %}
+                <span class="hora">{{ hora|time:"H:i" }}</span>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="vacio">Sin turnos libres</p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+    <p class="aviso">La reserva desde esta ficha se habilita en el siguiente paso.</p>
+  {% else %}
+    <p class="vacio">No hay servicios o profesionales activos todavía.</p>
+  {% endif %}
+</section>
+{% endblock %}

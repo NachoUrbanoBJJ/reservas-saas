@@ -78,8 +78,8 @@ Regla de oro: todo lo que el usuario hace pasa por `domain/servicios.py`. Así, 
 
 **Objetivo:** que un cliente reserve sin llamar ni escribir por WhatsApp.
 **Tareas:**
-- [ ] Landing del local en `/<slug>/` con servicios y profesionales activos.
-- [ ] Ficha pública del local: foto, nombre, descripción de lo que hace, calendario y turnos disponibles.
+- [x] Landing del local en `/<slug>/` con servicios y profesionales activos.
+- [x] Ficha pública del local: foto, nombre, descripción de lo que hace, calendario y turnos disponibles.
 - [ ] Formulario de reserva con selector de horarios en JS vanilla.
 - [ ] Agenda del día y de la semana para recepcionista, filtrable por profesional y estado.
 - [ ] Check-in (CU-09) con búsqueda por apellido; QR queda opcional.

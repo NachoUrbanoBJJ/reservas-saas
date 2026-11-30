@@ -1,0 +1,164 @@
+:root {
+  --fondo: #f7f7f5;
+  --superficie: #ffffff;
+  --texto: #1c1c1a;
+  --texto-suave: #66655f;
+  --borde: #e2e1dc;
+  --acento: #1f5d4f;
+  --acento-suave: #e6f0ec;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.site-header, .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 5%;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+.site-footer {
+  justify-content: center;
+  border-top: 1px solid var(--borde);
+  border-bottom: 0;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.brand {
+  color: var(--acento);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.brand-nota { color: var(--texto-suave); font-size: 0.85rem; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 2rem 5% 4rem; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.hero-foto img, .sin-foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--acento-suave);
+  border: 1px solid var(--borde);
+}
+
+.sin-foto {
+  display: grid;
+  place-items: center;
+  color: var(--acento);
+  font-size: 4rem;
+  font-weight: 700;
+}
+
+.etiqueta {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+h1 { margin: 0 0 0.75rem; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+h2 { margin: 0 0 1rem; font-size: 1.35rem; }
+
+.descripcion { color: var(--texto-suave); max-width: 60ch; }
+.contacto a { color: var(--acento); }
+
+.bloque { margin-top: 2.5rem; }
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1.1rem;
+}
+
+.tarjeta.seleccionada { border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento-suave); }
+.tarjeta h3 { margin: 0 0 0.4rem; }
+.tarjeta p { margin: 0.25rem 0; color: var(--texto-suave); font-size: 0.92rem; }
+.tarjeta .meta { color: var(--texto); font-weight: 600; }
+.link { display: inline-block; margin-top: 0.7rem; color: var(--acento); font-size: 0.9rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.chip {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.chip.activo { background: var(--acento); border-color: var(--acento); color: #fff; }
+
+.ayuda, .aviso { color: var(--texto-suave); font-size: 0.9rem; }
+.aviso { margin-top: 1rem; font-style: italic; }
+.vacio { color: var(--texto-suave); }
+
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.dia {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.dia h3 { margin: 0 0 0.7rem; font-size: 1rem; text-transform: capitalize; }
+.horas { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.hora {
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; gap: 1.2rem; }
+  .brand-nota { display: none; }
+}
+
+@media (max-width: 420px) {
+  main { padding: 1.5rem 4% 3rem; }
+  .tarjetas, .calendario { grid-template-columns: 1fr; }
+}
