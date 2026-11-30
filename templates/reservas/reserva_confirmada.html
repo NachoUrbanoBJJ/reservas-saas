@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Turno solicitado | Reservas SaaS{% endblock %}
+
+{% block content %}
+<section class="confirmacion">
+  <p class="etiqueta">Turno solicitado</p>
+  <h1>Tu reserva fue registrada</h1>
+  <p class="descripcion">
+    El local todavía no confirmó el turno. Te vamos a avisar por email cuando cambie de estado.
+  </p>
+
+  <dl class="detalles">
+    <dt>Número de turno</dt><dd>#{{ turno.id }}</dd>
+    <dt>Local</dt><dd>{{ turno.tenant.nombre }}</dd>
+    <dt>Servicio</dt><dd>{{ turno.servicio.nombre }}</dd>
+    <dt>Profesional</dt><dd>{{ turno.profesional.nombre }}</dd>
+    <dt>Fecha</dt><dd>{{ turno.fecha|date:"d/m/Y" }}</dd>
+    <dt>Hora</dt><dd>{{ turno.hora_inicio|time:"H:i" }}</dd>
+    <dt>Estado</dt><dd>{{ turno.get_estado_display }}</dd>
+    <dt>Email de contacto</dt><dd>{{ turno.cliente_email }}</dd>
+  </dl>
+
+  <p><a class="link" href="{% url 'ficha_local' slug=turno.tenant.slug %}">Volver a la ficha del local</a></p>
+</section>
+{% endblock %}

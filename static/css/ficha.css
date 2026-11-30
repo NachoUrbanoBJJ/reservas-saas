@@ -146,12 +146,63 @@ h2 { margin: 0 0 1rem; font-size: 1.35rem; }
 
 .hora {
   padding: 0.3rem 0.55rem;
+  border: 1px solid transparent;
   border-radius: 6px;
   background: var(--acento-suave);
   color: var(--acento);
+  font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
+  cursor: pointer;
 }
+
+.hora:hover { border-color: var(--acento); }
+
+.panel { border-top: 1px solid var(--borde); padding-top: 1.5rem; }
+
+.campos { display: grid; gap: 0.8rem; max-width: 420px; margin: 1rem 0; }
+.campos label { display: grid; gap: 0.25rem; font-size: 0.9rem; font-weight: 600; }
+
+.campos input {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+.boton {
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--acento);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.errores {
+  color: #a1261c;
+  background: #fdeceb;
+  border: 1px solid #f4c7c3;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  margin: 0.8rem 0;
+}
+
+.confirmacion { max-width: 640px; margin: 0 auto; }
+
+.detalles {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.detalles dt { color: var(--texto-suave); }
+.detalles dd { margin: 0; font-weight: 600; }
 
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; gap: 1.2rem; }

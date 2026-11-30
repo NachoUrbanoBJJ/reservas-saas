@@ -3,11 +3,16 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
 
-from apps.reservas.views import FichaLocalView, InicioView
+from apps.reservas.views import FichaLocalView, InicioView, ReservaConfirmadaView
 
 urlpatterns = [
     path("", InicioView.as_view(), name="inicio"),
     path("admin/", admin.site.urls),
+    path(
+        "<slug:slug>/turno/<int:turno_id>/",
+        ReservaConfirmadaView.as_view(),
+        name="reserva_confirmada",
+    ),
     path("<slug:slug>/", FichaLocalView.as_view(), name="ficha_local"),
 ]
 

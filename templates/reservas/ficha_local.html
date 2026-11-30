@@ -67,7 +67,11 @@
           {% if dia.horas %}
             <div class="horas">
               {% for hora in dia.horas %}
-                <span class="hora">{{ hora|time:"H:i" }}</span>
+                <button type="button" class="hora"
+                        data-servicio="{{ servicio.id }}"
+                        data-profesional="{{ profesional.id }}"
+                        data-fecha="{{ dia.fecha|date:'Y-m-d' }}"
+                        data-hora="{{ hora|time:'H:i' }}">{{ hora|time:"H:i" }}</button>
               {% endfor %}
             </div>
           {% else %}
@@ -76,9 +80,46 @@
         </article>
       {% endfor %}
     </div>
-    <p class="aviso">La reserva desde esta ficha se habilita en el siguiente paso.</p>
   {% else %}
     <p class="vacio">No hay servicios o profesionales activos todavía.</p>
   {% endif %}
 </section>
+
+<section class="bloque panel" id="panel-reserva"{% if not form.errors %} hidden{% endif %}>
+  <h2>Reservar turno</h2>
+  <p id="resumen" class="ayuda">Elegí una hora del calendario para continuar.</p>
+  {% if form.errors %}
+    <div class="errores">
+      {{ form.non_field_errors }}
+      {{ form.fecha.errors }}{{ form.hora.errors }}
+      {{ form.servicio.errors }}{{ form.profesional.errors }}
+    </div>
+  {% endif %}
+  <form method="post" action="{% url 'ficha_local' slug=local.slug %}">
+    {% csrf_token %}
+    {{ form.servicio }}{{ form.profesional }}{{ form.fecha }}{{ form.hora }}
+    <div class="campos">
+      <label>Nombre{{ form.cliente_nombre }}{{ form.cliente_nombre.errors }}</label>
+      <label>Email{{ form.cliente_email }}{{ form.cliente_email.errors }}</label>
+      <label>Teléfono (opcional){{ form.cliente_telefono }}{{ form.cliente_telefono.errors }}</label>
+    </div>
+    <button type="submit" class="boton">Confirmar reserva</button>
+  </form>
+</section>
+
+<script>
+  document.addEventListener("click", function (event) {
+    const boton = event.target.closest(".hora");
+    if (!boton) return;
+    document.getElementById("id_servicio").value = boton.dataset.servicio;
+    document.getElementById("id_profesional").value = boton.dataset.profesional;
+    document.getElementById("id_fecha").value = boton.dataset.fecha;
+    document.getElementById("id_hora").value = boton.dataset.hora;
+    document.getElementById("resumen").textContent =
+      "Turno elegido: " + boton.dataset.fecha + " a las " + boton.dataset.hora + ".";
+    const panel = document.getElementById("panel-reserva");
+    panel.hidden = false;
+    panel.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+</script>
 {% endblock %}
