@@ -53,6 +53,7 @@ reservas-saas/
 │   ├── value_objects.py
 │   ├── reglas.py
 │   ├── estados.py
+│   ├── excepciones.py
 │   ├── notificadores.py
 │   └── servicios.py
 ├── templates/

@@ -29,36 +29,36 @@ Regla de oro: todo lo que el usuario hace pasa por `domain/servicios.py`. Así, 
 
 **Objetivo:** proyecto Django que arranque limpio, con dependencias fijadas y repo en GitHub.
 **Tareas:**
-- [ ] `git init` y repo `NachoUrbanoBJJ/reservas-saas` con `.gitignore` (venv, `.env`, `db.sqlite3`, `__pycache__`).
-- [ ] Entorno virtual con Python 3.14 y Django 6.1.x fijado en `requirements.txt`.
-- [ ] `requirements-dev.txt` con pytest, pytest-django y Playwright.
-- [ ] Proyecto `config/` con `settings.py` leyendo `DEBUG` y `SECRET_KEY` desde variables de entorno.
-- [ ] `README.md` con instrucciones de instalación y arranque.
-- [ ] Esqueleto de GitHub Actions que corra `manage.py check` y pytest.
+- [x] `git init` y repo `NachoUrbanoBJJ/reservas-saas` con `.gitignore` (venv, `.env`, `db.sqlite3`, `__pycache__`).
+- [x] Entorno virtual con Python 3.14 y Django 6.1.x fijado en `requirements.txt`.
+- [x] `requirements-dev.txt` con pytest, pytest-django y Playwright.
+- [x] Proyecto `config/` con `settings.py` leyendo `DEBUG` y `SECRET_KEY` desde variables de entorno.
+- [x] `README.md` con instrucciones de instalación y arranque.
+- [x] Esqueleto de GitHub Actions que corra `manage.py check` y pytest.
 **Prueba de salida:** `python manage.py check` sin errores y CI en verde con el repo vacío.
 
 ## B2 — Modelos, migraciones y admin
 
 **Objetivo:** persistir el modelo de datos definido y poder cargar un local desde el admin.
 **Tareas:**
-- [ ] Apps `locales`, `reservas` y `usuarios`.
-- [ ] Modelos: `Plan`, `Tenant`, `Perfil`, `Servicio`, `Profesional`, `HorarioSemanal`, `ExcepcionHorario`, `Turno`, `ListaEspera`, `Notificacion`, `EventoAuditoria`.
-- [ ] `BigAutoField` por defecto, índices y la restricción unique de `Turno` que impide dobles turnos.
-- [ ] Migración inicial aplicada sin errores.
-- [ ] Admin con alta y edición de local, plan, servicio, profesional y horario.
-- [ ] Datos semilla: planes `Gratis` y `Pro` (management command `inicializar_planes`).
+- [x] Apps `locales`, `reservas` y `usuarios`.
+- [x] Modelos: `Plan`, `Tenant`, `Perfil`, `Servicio`, `Profesional`, `HorarioSemanal`, `ExcepcionHorario`, `Turno`, `ListaEspera`, `Notificacion`, `EventoAuditoria`.
+- [x] `BigAutoField` por defecto, índices y la restricción unique de `Turno` que impide dobles turnos.
+- [x] Migración inicial aplicada sin errores.
+- [x] Admin con alta y edición de local, plan, servicio, profesional y horario.
+- [x] Datos semilla: planes `Gratis` y `Pro` (management command `inicializar_planes`).
 **Prueba de salida:** desde el admin se crea un local con servicio y profesional, y el shell muestra los planes cargados.
 
 ## B3 — Capa de dominio (POO)
 
 **Objetivo:** que las reglas de negocio existan sin depender de Django ni de la base de datos.
 **Tareas:**
-- [ ] `domain/value_objects.py`: `RangoHorario`, `Dinero`, `SolicitudTurno`, `Aviso`.
-- [ ] `domain/reglas.py`: reglas de horario, excepciones, solape, antelación y cupo del plan con Strategy y cadena de validación.
-- [ ] `domain/estados.py`: `EstadoTurno` y transiciones permitidas.
-- [ ] `domain/notificadores.py`: consola, email y compuesto.
-- [ ] `domain/excepciones.py` y `domain/servicios.py` con `ServicioReservas`.
-- [ ] Tests unitarios sin base de datos, objetivo mayor al 85% de cobertura en `domain/`.
+- [x] `domain/value_objects.py`: `RangoHorario`, `Dinero`, `SolicitudTurno`, `Aviso`.
+- [x] `domain/reglas.py`: reglas de horario, excepciones, solape, antelación y cupo del plan con Strategy y cadena de validación.
+- [x] `domain/estados.py`: `EstadoTurno` y transiciones permitidas.
+- [x] `domain/notificadores.py`: consola, email y compuesto.
+- [x] `domain/excepciones.py` y `domain/servicios.py` con `ServicioReservas`.
+- [x] Tests unitarios sin base de datos, objetivo mayor al 85% de cobertura en `domain/`.
 **Prueba de salida:** `pytest tests/unit` en verde sin crear la base de datos.
 
 ## B4 — Reserva, confirmación y cancelación
