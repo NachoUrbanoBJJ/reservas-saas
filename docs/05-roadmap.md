@@ -81,7 +81,8 @@ Regla de oro: todo lo que el usuario hace pasa por `domain/servicios.py`. Así, 
 - [x] Landing del local en `/<slug>/` con servicios y profesionales activos.
 - [x] Ficha pública del local: foto, nombre, descripción de lo que hace, calendario y turnos disponibles.
 - [x] Formulario de reserva con selector de horarios en JS vanilla.
-- [ ] Agenda del día y de la semana para recepcionista, filtrable por profesional y estado.
+- [x] Agenda del día para recepcionista, filtrable por profesional y estado, con login por rol.
+- [ ] Vista semanal de la agenda.
 - [ ] Check-in (CU-09) con búsqueda por apellido; QR queda opcional.
 - [ ] Reporte de ocupación a CSV (CU-12).
 - [ ] CSS propio sobrio, responsive y probado a 320, 375 y 1280 px.

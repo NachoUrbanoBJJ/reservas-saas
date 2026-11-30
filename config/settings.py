@@ -91,6 +91,8 @@ STORAGES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "/accounts/login/"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/"
 
 # En desarrollo el correo se imprime en la terminal; en producción se usa SMTP.
 EMAIL_BACKEND = os.environ.get(

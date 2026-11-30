@@ -204,6 +204,69 @@ h2 { margin: 0 0 1rem; font-size: 1.35rem; }
 .detalles dt { color: var(--texto-suave); }
 .detalles dd { margin: 0; font-weight: 600; }
 
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.filtros label { display: grid; gap: 0.25rem; font-size: 0.85rem; font-weight: 600; }
+
+.filtros input, .filtros select {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+.mensaje { border-radius: 8px; padding: 0.7rem 1rem; margin: 0.8rem 0; }
+.mensaje.success { background: var(--acento-suave); color: var(--acento); }
+.mensaje.error { background: #fdeceb; color: #a1261c; }
+
+.tabla-contenedor { overflow-x: auto; }
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+.tabla th, .tabla td {
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--borde);
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+
+.tabla th { color: var(--texto-suave); font-size: 0.78rem; text-transform: uppercase; }
+.tabla tr:last-child td { border-bottom: 0; }
+.tabla small { color: var(--texto-suave); }
+.acciones { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+.boton-chico {
+  padding: 0.35rem 0.7rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--acento);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.boton-chico.secundario {
+  background: var(--fondo);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+}
+
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; gap: 1.2rem; }
   .brand-nota { display: none; }

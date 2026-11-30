@@ -2,11 +2,13 @@
 
 from datetime import time
 
+from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from apps.locales.models import Plan, Tenant
 from apps.reservas.models import HorarioSemanal, Profesional, Servicio
+from apps.usuarios.models import Perfil
 
 
 class Command(BaseCommand):
@@ -49,9 +51,24 @@ class Command(BaseCommand):
                 defaults={"tenant": local, "hora_fin": time(12, 0)},
             )
 
+        Usuario = get_user_model()
+        recepcion, creado = Usuario.objects.get_or_create(
+            username="recepcion",
+            defaults={"email": "recepcion@estudiodemo.com", "is_staff": True},
+        )
+        if creado or not recepcion.check_password("recepcion123"):
+            recepcion.set_password("recepcion123")
+            recepcion.save()
+        Perfil.objects.update_or_create(
+            user=recepcion,
+            tenant=local,
+            defaults={"rol": Perfil.Rol.RECEPCIONISTA},
+        )
+
         self.stdout.write(
             self.style.SUCCESS(
                 f"Listo: local {local.slug}, profesional {profesional.nombre}, "
-                f"servicio {servicio.nombre}, horarios 09:00-12:00."
+                f"servicio {servicio.nombre}, horarios 09:00-12:00. "
+                "Recepcionista demo: recepcion / recepcion123"
             )
         )

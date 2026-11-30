@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Agenda de {{ local.nombre }} | Reservas SaaS{% endblock %}
+
+{% block content %}
+<section class="confirmacion">
+  <p class="etiqueta">Gestión del local</p>
+  <h1>Agenda de {{ local.nombre }}</h1>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="mensaje {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="get" class="filtros">
+    <label>Fecha<input type="date" name="fecha" value="{{ fecha|date:'Y-m-d' }}"></label>
+    <label>Profesional
+      <select name="profesional">
+        <option value="">Todos</option>
+        {% for profesional_item in profesionales %}
+          <option value="{{ profesional_item.id }}"{% if request.GET.profesional == profesional_item.id|stringformat:'s' %} selected{% endif %}>{{ profesional_item.nombre }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Estado
+      <select name="estado">
+        <option value="">Todos</option>
+        {% for valor, etiqueta in estados %}
+          <option value="{{ valor }}"{% if request.GET.estado == valor %} selected{% endif %}>{{ etiqueta }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit" class="boton">Filtrar</button>
+    <a class="link" href="{% url 'ficha_local' slug=local.slug %}">Ver ficha pública</a>
+  </form>
+</section>
+
+<section class="bloque">
+  <h2>Turnos del {{ fecha|date:"d/m/Y" }}</h2>
+  {% if turnos %}
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Hora</th><th>Cliente</th><th>Servicio</th><th>Profesional</th><th>Estado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for turno in turnos %}
+            <tr>
+              <td>{{ turno.hora_inicio|time:"H:i" }}</td>
+              <td>{{ turno.cliente_nombre }}<br><small>{{ turno.cliente_email }}</small></td>
+              <td>{{ turno.servicio.nombre }}</td>
+              <td>{{ turno.profesional.nombre }}</td>
+              <td>{{ turno.get_estado_display }}</td>
+              <td>
+                <div class="acciones">
+                  {% if turno.estado == "PENDIENTE" %}
+                    <form method="post" action="?{{ request.GET.urlencode }}">
+                      {% csrf_token %}
+                      <input type="hidden" name="turno_id" value="{{ turno.id }}">
+                      <button type="submit" name="accion" value="confirmar" class="boton-chico">Confirmar</button>
+                    </form>
+                  {% endif %}
+                  {% if turno.estado == "PENDIENTE" or turno.estado == "CONFIRMADO" %}
+                    <form method="post" action="?{{ request.GET.urlencode }}">
+                      {% csrf_token %}
+                      <input type="hidden" name="turno_id" value="{{ turno.id }}">
+                      <button type="submit" name="accion" value="cancelar" class="boton-chico secundario">Cancelar</button>
+                    </form>
+                  {% endif %}
+                  {% if turno.estado == "CANCELADO" or turno.estado == "COMPLETADO" or turno.estado == "NO_SHOW" %}
+                    <span class="vacio">Sin acciones</span>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="vacio">No hay turnos para esa fecha y esos filtros.</p>
+  {% endif %}
+</section>
+{% endblock %}

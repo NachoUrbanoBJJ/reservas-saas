@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Ingresar | Reservas SaaS{% endblock %}
+
+{% block content %}
+<section class="confirmacion">
+  <p class="etiqueta">Acceso del local</p>
+  <h1>Ingresar a la agenda</h1>
+  {% if form.errors %}
+    <div class="errores">Usuario o contraseña incorrectos.</div>
+  {% endif %}
+  <form method="post" class="campos">
+    {% csrf_token %}
+    <label>Usuario{{ form.username }}</label>
+    <label>Contraseña{{ form.password }}</label>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="boton">Ingresar</button>
+  </form>
+</section>
+{% endblock %}

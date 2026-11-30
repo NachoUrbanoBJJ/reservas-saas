@@ -1,17 +1,21 @@
-"""Vistas públicas de la ficha del local."""
+"""Vistas públicas y de gestión del local."""
 
-from datetime import timedelta
+from datetime import date, timedelta
 
-from django.shortcuts import redirect
+from django.contrib import messages
+from django.contrib.auth.views import redirect_to_login
+from django.core.exceptions import PermissionDenied
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.utils import timezone
-from django.views.generic import DetailView, RedirectView
+from django.views.generic import DetailView, ListView, RedirectView
 
 from apps.locales.models import Tenant
 from apps.reservas.disponibilidad import turnos_disponibles
 from apps.reservas.forms import ReservaForm
-from apps.reservas.models import Turno
-from apps.reservas.servicios import reservar
+from apps.reservas.models import EstadoTurno, Turno
+from apps.reservas.servicios import cancelar, confirmar, reservar
+from apps.usuarios.models import Perfil
 from domain.excepciones import DomainError
 from domain.value_objects import SolicitudTurno
 
@@ -129,3 +133,88 @@ class ReservaConfirmadaView(DetailView):
         return Turno.objects.filter(
             tenant__slug=self.kwargs["slug"], tenant__activo=True
         ).select_related("servicio", "profesional", "tenant")
+
+
+class AccesoRecepcionMixin:
+    """Solo dueño o recepcionista del local pueden usar la agenda."""
+
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return redirect_to_login(request.get_full_path())
+        self.local = get_object_or_404(Tenant, slug=kwargs["slug"], activo=True)
+        permitido = Perfil.objects.filter(
+            user=request.user,
+            tenant=self.local,
+            rol__in=[Perfil.Rol.DUENO, Perfil.Rol.RECEPCIONISTA],
+        ).exists()
+        if not permitido:
+            raise PermissionDenied("No tenés permiso para ver esta agenda")
+        return super().dispatch(request, *args, **kwargs)
+
+
+class AgendaView(AccesoRecepcionMixin, ListView):
+    """Turnos del día, filtrables por profesional y estado."""
+
+    model = Turno
+    template_name = "reservas/agenda.html"
+    context_object_name = "turnos"
+
+    def _fecha_elegida(self):
+        valor = self.request.GET.get("fecha")
+        if valor:
+            try:
+                return date.fromisoformat(valor)
+            except ValueError:
+                pass
+        return timezone.localdate()
+
+    def get_queryset(self):
+        self.fecha = self._fecha_elegida()
+        turnos = Turno.objects.filter(tenant=self.local, fecha=self.fecha)
+        profesional = self.request.GET.get("profesional")
+        if profesional and profesional.isdigit():
+            turnos = turnos.filter(profesional_id=int(profesional))
+        estado = self.request.GET.get("estado")
+        if estado:
+            turnos = turnos.filter(estado=estado)
+        return turnos.select_related("servicio", "profesional").order_by(
+            "hora_inicio", "id"
+        )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update(
+            {
+                "local": self.local,
+                "fecha": self.fecha,
+                "profesionales": self.local.profesionales.filter(activo=True),
+                "estados": EstadoTurno.choices,
+            }
+        )
+        return context
+
+    def post(self, request, *args, **kwargs):
+        turno = get_object_or_404(
+            Turno, pk=request.POST.get("turno_id", 0), tenant=self.local
+        )
+        accion = request.POST.get("accion")
+        actor = request.user.username
+        try:
+            if accion == "confirmar":
+                confirmar(turno.id, actor)
+            elif accion == "cancelar":
+                cancelar(turno.id, actor, "cancelación desde la agenda")
+            else:
+                raise DomainError("Acción desconocida")
+        except DomainError as exc:
+            messages.error(request, str(exc))
+        else:
+            messages.success(request, f"Turno #{turno.id} actualizado.")
+        return redirect(self._url_con_filtros())
+
+    def _url_con_filtros(self):
+        url = reverse("agenda", kwargs={"slug": self.local.slug})
+        parametros = self.request.GET.copy()
+        if parametros:
+            url += "?" + parametros.urlencode()
+        return url
