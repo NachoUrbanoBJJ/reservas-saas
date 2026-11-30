@@ -65,12 +65,13 @@ Regla de oro: todo lo que el usuario hace pasa por `domain/servicios.py`. Así, 
 
 **Objetivo:** los tres flujos críticos (CU-04, CU-05 y CU-06) funcionando de punta a punta.
 **Tareas:**
-- [ ] `repositorio` que traduzca entre el dominio y el ORM, con `select_for_update` y transacción atómica.
-- [ ] Reserva que valide horario, feriado, solape y límite del plan antes de persistir.
-- [ ] Confirmación y cancelación pasando por la máquina de estados.
-- [ ] Registro de `EventoAuditoria` en cada cambio.
-- [ ] Intento de notificación con registro en `Notificacion`; un fallo no revierte el turno.
-- [ ] Tests de integración: solape rechazado, cancelación fuera de plazo y aislamiento de errores de email.
+- [x] `repositorio` que traduzca entre el dominio y el ORM, con `select_for_update` y transacción atómica.
+- [x] Reserva que valide horario, feriado, solape y límite del plan antes de persistir.
+- [x] Confirmación y cancelación pasando por la máquina de estados.
+- [x] Registro de `EventoAuditoria` en cada cambio.
+- [x] Intento de notificación con registro en `Notificacion`; un fallo no revierte el turno.
+- [x] Tests de integración: solape rechazado, cancelación fuera de plazo y aislamiento de errores de email.
+- [x] Comandos de demostración: `preparar_demo`, `crear_turno_demo`, `confirmar_turno` y `cancelar_turno`.
 **Prueba de salida:** dos reservas simultáneas sobre el mismo slot dejan exactamente una fila activa.
 
 ## B5 — Web del cliente y agenda
@@ -78,6 +79,7 @@ Regla de oro: todo lo que el usuario hace pasa por `domain/servicios.py`. Así, 
 **Objetivo:** que un cliente reserve sin llamar ni escribir por WhatsApp.
 **Tareas:**
 - [ ] Landing del local en `/<slug>/` con servicios y profesionales activos.
+- [ ] Ficha pública del local: foto, nombre, descripción de lo que hace, calendario y turnos disponibles.
 - [ ] Formulario de reserva con selector de horarios en JS vanilla.
 - [ ] Agenda del día y de la semana para recepcionista, filtrable por profesional y estado.
 - [ ] Check-in (CU-09) con búsqueda por apellido; QR queda opcional.
@@ -106,7 +108,7 @@ Regla de oro: todo lo que el usuario hace pasa por `domain/servicios.py`. Así, 
 - [ ] Configuración de producción: `DEBUG=False`, variable `SECRET_KEY`, SMTP y `ALLOWED_HOSTS`.
 - [ ] GitHub Actions completa con tests unitarios, integración y E2E.
 - [ ] Deploy WSGI en PythonAnywhere con HTTPS.
-- [ ] Landing estática en GitHub Pages que linke al demo.
+- [ ] Landing estática en GitHub Pages que linke al demo y al directorio de clientes.
 **Prueba de salida:** el demo público responde HTTPS y el recordatorio se registra sin intervención manual.
 
 ## B8 — Venta, métricas y portafolio
@@ -117,6 +119,7 @@ Regla de oro: todo lo que el usuario hace pasa por `domain/servicios.py`. Así, 
 - [ ] Definir mensaje de venta y precios: Gratis (1 profesional, 30 turnos) / Pro (5 profesionales, 500 turnos, recordatorios y reportes).
 - [ ] Medir una métrica simple: turnos ahorrados, dobles turnos evitados u horas de planilla eliminadas.
 - [ ] Publicar como cuarto proyecto full stack en el portafolio, con captura, problema, solución y link al demo.
+- [ ] Directorio de clientes en la landing: foto, nombre e info de cada local, con link a su ficha `/<slug>/`.
 - [ ] Usar repo y demo como evidencia en propuestas de Workana de Django y POO.
 **Prueba de salida:** al menos un local real usándolo y una captura o testimonio publicado.
 
